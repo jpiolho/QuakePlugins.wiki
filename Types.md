@@ -10,17 +10,23 @@ This is a list of all the types available on the API
 
 ### GetString
 
+Gets the string value of this cvar
+
 ```csharp
 String GetString()
 ```
 
 ### GetNumber
 
+Gets the numeric value of this cvar
+
 ```csharp
 Float GetNumber()
 ```
 
 ### GetBool
+
+Gets the boolean value of this cvar. If value \>\= 1 then it's considered true.
 
 ```csharp
 Bool GetBool()

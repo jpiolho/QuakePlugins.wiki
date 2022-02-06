@@ -10,6 +10,7 @@ This is a list of all the globals available on the API
 - [Hooks](#Hooks)
 - [QC](#QC)
 - [Server](#Server)
+- [Timers](#Timers)
 
 ## Builtins
 
@@ -770,6 +771,14 @@ Void Break(String breakpointName, Object[] args)
 
 Type: `String`
 
+Returns the current game. Eg: id1, mg1, rogue, fortress...
+
+### ModFolder (Read\-only)
+
+Type: `String`
+
+Returns the full path to the mod folder.
+
 ## Hooks
 
 ### RegisterQC
@@ -948,12 +957,56 @@ Type: `Float`
 
 ### GetClient
 
+Gets a specific client by their index
+
 ```csharp
 ServerClient GetClient(Int index)
 ```
 
 ### GetClients
 
+Gets a list of all clients in the server. Active or not.
+
 ```csharp
 ServerClient[] GetClients()
+```
+
+### Properties
+
+### Map (Read\-only)
+
+Type: `String`
+
+Gets the current map name
+
+#### GamemodeName
+
+Type: `String`
+
+Gets or sets the gamemode name (eg: Deathmatch, Cooperative, Horde, ...)
+
+## Timers
+
+### In
+
+Sets a function to be called in a specified amount of game time.
+
+```csharp
+Int In(Float time, LuaFunction func, Object[] args)
+```
+
+### At
+
+Sets a function to be called at a specific game time.
+
+```csharp
+Int At(Float time, LuaFunction func, Object[] args)
+```
+
+### Stop
+
+Stops a timer
+
+```csharp
+Void Stop(Int id)
 ```
