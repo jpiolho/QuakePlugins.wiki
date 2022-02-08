@@ -94,9 +94,15 @@ Vector3 GetFieldVector(String name)
 Edict GetFieldEdict(String name)
 ```
 
+### GetFieldFunction
+
+```csharp
+QCFunction GetFieldFunction(String name)
+```
+
 ### Properties
 
-### Index (Read\-only)
+#### Index (Read\-only)
 
 Type: `Int`
 
@@ -118,18 +124,18 @@ Gets or sets the origin for this edict, baed on the field "origin"
 
 ### Properties
 
-### Color (Read\-only)
+#### Color (Read\-only)
 
 Type: `Int`
 
-### Edict (Read\-only)
+#### Edict (Read\-only)
 
 Type: `Edict`
 
-### Active (Read\-only)
+#### Active (Read\-only)
 
 Type: `Bool`
 
-### Name (Read\-only)
+#### Name (Read\-only)
 
 Type: `String`

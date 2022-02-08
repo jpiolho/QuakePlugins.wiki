@@ -9,6 +9,7 @@ This is a list of all the globals available on the API
 - [Game](#Game)
 - [Hooks](#Hooks)
 - [QC](#QC)
+- [QCFunction](#QCFunction)
 - [Server](#Server)
 - [Timers](#Timers)
 
@@ -767,13 +768,13 @@ Void Break(String breakpointName, Object[] args)
 
 ### Properties
 
-### Mod (Read\-only)
+#### Mod (Read\-only)
 
 Type: `String`
 
 Returns the current game. Eg: id1, mg1, rogue, fortress...
 
-### ModFolder (Read\-only)
+#### ModFolder (Read\-only)
 
 Type: `String`
 
@@ -819,24 +820,34 @@ Bool Deregister(String name, LuaFunction func)
 
 ### Properties
 
-### QCHooks (Read\-only)
+#### QCHooks (Read\-only)
 
 Type: `Dictionary`2`
 
-### QCHooksPost (Read\-only)
+#### QCHooksPost (Read\-only)
 
 Type: `Dictionary`2`
 
-### EventHooks (Read\-only)
+#### EventHooks (Read\-only)
 
 Type: `Dictionary`2`
 
 ## QC
 
-### Call
+### CallFunction
+
+Calls a QC function based on name.
 
 ```csharp
-Void Call(String name, Object[] parameters)
+Void CallFunction(String name, Object[] parameters)
+```
+
+### FindFunction
+
+Finds a QC function by name and returns a  object.
+
+```csharp
+QCFunction FindFunction(String name)
 ```
 
 ### GetFloat
@@ -899,6 +910,14 @@ Void SetVector(Value location, Vector3 value)
 Void SetEdict(Value location, Edict value)
 ```
 
+### GetFieldType
+
+Returns the type of an entity field.
+
+```csharp
+FieldType GetFieldType(String fieldName)
+```
+
 ### Properties
 
 #### Self
@@ -933,11 +952,11 @@ Type: `Vector3`
 
 Type: `Float`
 
-### MapName (Read\-only)
+#### MapName (Read\-only)
 
 Type: `String`
 
-### Time (Read\-only)
+#### Time (Read\-only)
 
 Type: `Float`
 
@@ -952,6 +971,24 @@ Type: `Edict`
 #### TraceFraction
 
 Type: `Float`
+
+## QCFunction
+
+### Call
+
+Invoke the QC function, with any parameters.
+
+```csharp
+Void Call(Object[] parameters)
+```
+
+### Properties
+
+#### Index (Read\-only)
+
+Type: `Int`
+
+Index of the QC function
 
 ## Server
 
@@ -973,7 +1010,7 @@ ServerClient[] GetClients()
 
 ### Properties
 
-### Map (Read\-only)
+#### Map (Read\-only)
 
 Type: `String`
 
@@ -984,6 +1021,10 @@ Gets the current map name
 Type: `String`
 
 Gets or sets the gamemode name (eg: Deathmatch, Cooperative, Horde, ...)
+
+#### MaxClients (Read\-only)
+
+Type: `Int`
 
 ## Timers
 
